@@ -13,6 +13,7 @@ import {
   type TextAlign,
   type VerticalAlign,
   type DesignerSettings,
+  type EvaluateOptions,
   type ExcelExportOptions,
   type Labels,
   type PdfExportOptions,
@@ -64,6 +65,8 @@ export const ReportDesigner = defineComponent({
         measurer?: TextMeasurer;
         pdf?: PdfExportOptions;
         excel?: ExcelExportOptions;
+        /** Extra functions callable from expressions in the preview, same as `ReportViewer`'s `functions`. */
+        functions?: EvaluateOptions['functions'];
         /** Decides which image sources the preview may load (default: http(s), blob, raster data URIs, relative URLs). */
         allowImageSrc?: (src: string) => boolean;
       }>,
@@ -218,6 +221,7 @@ export const ReportDesigner = defineComponent({
               measurer: props.preview?.measurer,
               pdf: props.preview?.pdf,
               excel: props.preview?.excel,
+              functions: props.preview?.functions,
               allowImageSrc: props.preview?.allowImageSrc,
               labels: props.labels,
               uiLocale: props.uiLocale,

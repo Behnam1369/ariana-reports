@@ -11,6 +11,7 @@ import {
   type IconName,
   type DesignerController,
   type DesignerSettings,
+  type EvaluateOptions,
   type ExcelExportOptions,
   type Labels,
   type PdfExportOptions,
@@ -62,6 +63,8 @@ export interface ReportDesignerProps {
     measurer?: TextMeasurer;
     pdf?: PdfExportOptions;
     excel?: ExcelExportOptions;
+    /** Extra functions callable from expressions in the preview, same as `ReportViewer`'s `functions`. */
+    functions?: EvaluateOptions['functions'];
     /** Decides which image sources the preview may load (default: http(s), blob, raster data URIs, relative URLs). */
     allowImageSrc?: (src: string) => boolean;
   };
@@ -262,6 +265,7 @@ export function ReportDesigner(props: ReportDesignerProps) {
             measurer={preview?.measurer}
             pdf={preview?.pdf}
             excel={preview?.excel}
+            functions={preview?.functions}
             allowImageSrc={preview?.allowImageSrc}
             labels={labelOverrides}
             uiLocale={uiLocale}
