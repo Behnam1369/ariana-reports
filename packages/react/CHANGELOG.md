@@ -1,5 +1,13 @@
 # @ariana-reports/react
 
+## 0.2.1
+
+### Patch Changes
+
+- 13a828c: Add `preview.functions` to `ReportDesigner` (React and Vue). Custom functions passed there are available to expressions in the preview tab, so templates that use them no longer report "is not defined" in the designer.
+- Updated dependencies [13a828c]
+  - @ariana-reports/core@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes
