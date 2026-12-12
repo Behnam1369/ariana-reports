@@ -45,6 +45,7 @@ export default defineConfig({
             { slug: 'guides/html-text' },
             { slug: 'guides/page-totals' },
             { slug: 'guides/export' },
+            { slug: 'guides/server-side-rendering' },
             { slug: 'guides/fonts' },
             { slug: 'guides/viewer' },
             { slug: 'guides/designer' },

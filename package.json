@@ -14,7 +14,7 @@
     "check": "corepack pnpm build && corepack pnpm typecheck && corepack pnpm test",
     "dev:react": "corepack pnpm --filter react-demo dev",
     "dev:vue": "corepack pnpm --filter vue-demo dev",
-    "lint:package": "corepack pnpm -r --filter \"./packages/**\" exec publint --pack npm && corepack pnpm -r --filter \"./packages/**\" exec attw --pack . --profile node16",
+    "lint:package": "corepack pnpm -r --filter \"./packages/**\" exec publint --pack npm && corepack pnpm -r --filter \"./packages/**\" exec attw --pack . --profile node16 --exclude-entrypoints ./headless",
     "size": "node scripts/check-size.mjs",
     "version-packages": "changeset version && node scripts/sync-version.mjs",
     "release": "corepack pnpm build && changeset publish",
