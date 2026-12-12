@@ -1,5 +1,11 @@
 # @ariana-reports/core
 
+## 0.3.0
+
+### Minor Changes
+
+- 25ea567: Add headless `renderReport` for server-side rendering and the `dist/headless.global.js` bundle.
+
 ## 0.2.1
 
 ### Patch Changes
