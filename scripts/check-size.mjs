@@ -16,4 +16,14 @@ for (const [file, max] of budgets) {
   failed ||= !ok;
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${file}: ${kb.toFixed(1)} kB gzip (budget ${max} kB)`);
 }
+// Headless IIFE bundles pdf-lib and exceljs. Measured 2377 kB minified, ~837 kB gzip; budgets are ~20% above.
+const [headless, maxMin, maxGzip] = ['packages/core/dist/headless.global.js', 2850, 1005];
+const raw = readFileSync(headless);
+const minKb = raw.length / 1024;
+const gzKb = gzipSync(raw).length / 1024;
+const headlessOk = minKb <= maxMin && gzKb <= maxGzip;
+failed ||= !headlessOk;
+console.log(
+  `${headlessOk ? 'ok  ' : 'FAIL'} ${headless}: ${minKb.toFixed(0)} kB min (budget ${maxMin} kB), ${gzKb.toFixed(1)} kB gzip (budget ${maxGzip} kB)`,
+);
 if (failed) process.exit(1);

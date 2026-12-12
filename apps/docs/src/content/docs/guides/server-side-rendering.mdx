@@ -1,0 +1,56 @@
+---
+title: Server-side rendering
+description: Render PDF and Excel files in Ruby, Node or any bare JavaScript engine.
+---
+`@ariana-reports/core/headless` is a single-file bundle (`dist/headless.global.js`) that renders a template to PDF or Excel bytes without a browser, DOM, `fetch` or Node APIs. It defines the global `ArianaHeadless` with `renderReport`, `toBase64` and `fromBase64`.
+
+```ts
+renderReport({ template, data, params, fonts, images, format: 'pdf' | 'xlsx', locale }): Promise<Uint8Array>
+```
+
+`template` is a template object or its JSON string. `fonts` is `[{ family, bold?, italic?, data }]` with TTF/OTF bytes. `images` maps the `src` used in a template to PNG/JPEG bytes. Data URIs need no entry.
+
+Ruby, with [mini_racer](https://github.com/rubyjs/mini_racer). Bytes cross the boundary as base64:
+
+```ruby
+require "json"
+require "base64"
+require "mini_racer"
+
+context = MiniRacer::Context.new(timeout: 10_000)
+context.eval(File.read("node_modules/@ariana-reports/core/dist/headless.global.js"))
+
+js = <<~JS
+  ArianaHeadless.renderReport({
+    template: #{JSON.generate(File.read("invoice.template.json"))},
+    data: #{JSON.generate(data)},
+    params: { title: "Sales report" },
+    fonts: [{ family: "Vazirmatn", data: ArianaHeadless.fromBase64(#{JSON.generate(Base64.strict_encode64(File.binread("Vazirmatn.ttf")))}) }],
+    format: "pdf"
+  }).then(bytes => ArianaHeadless.toBase64(bytes))
+JS
+pdf = Base64.strict_decode64(context.eval_await(js))
+```
+
+Node:
+
+```js
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import vm from 'node:vm';
+
+const ctx = vm.createContext({});
+vm.runInContext(readFileSync(createRequire(import.meta.url).resolve('@ariana-reports/core/headless'), 'utf8'), ctx);
+ctx.input = { template: readFileSync('invoice.template.json', 'utf8'), data: {}, params: {}, format: 'xlsx' };
+const bytes = await vm.runInContext('ArianaHeadless.renderReport(input)', ctx);
+```
+
+In Node you can also use the normal package: `generateReport` with `exportPdf` or `exportExcel`.
+
+Limits:
+
+- No `fetch` and no network. Fonts and images are passed as bytes. A template image whose `src` is neither in `images` nor a data URI is skipped with a warning.
+- Fonts must be TTF, OTF or WOFF. WOFF2 is rejected. Without `fonts`, PDFs use the standard Latin fonts.
+- `setTimeout` is shimmed only if the engine has none. The shim ignores delays and runs callbacks as microtasks.
+- `renderReport` returns a Promise. In mini_racer use `eval_await`. Set a `timeout` and `max_memory` on the context.
+- `format` must be `'pdf'` or `'xlsx'`. Anything else throws.

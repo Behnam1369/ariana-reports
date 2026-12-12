@@ -29,3 +29,22 @@ jobs:
           corepack pnpm size
       - name: Build documentation site
         run: corepack pnpm --filter docs build
+  mini-racer:
+    # The headless bundle in go2's sandbox engine (mini_racer 0.22).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+      - run: gem install mini_racer -v '~> 0.22.0'
+      - run: corepack enable
+      - run: corepack pnpm install --frozen-lockfile
+      - run: corepack pnpm --filter @ariana-reports/core build
+      - name: Render the R3.2 fixture in MiniRacer
+        run: |
+          node -e "import('./packages/core/test/fixtures/invoice.ts').then(m => require('fs').writeFileSync('template.json', JSON.stringify(m.invoiceTemplate())))"
+          ruby scripts/mini-racer-check.rb template.json

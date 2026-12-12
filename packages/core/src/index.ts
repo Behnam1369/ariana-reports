@@ -9,3 +9,4 @@ export * from './export';
 export * from './viewer';
 export * from './designer';
 export * from './ui';
+export { renderReport, toBase64, fromBase64, type RenderReportOptions } from './headless';

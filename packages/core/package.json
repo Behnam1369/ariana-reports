@@ -29,10 +29,12 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./headless": "./dist/headless.global.js",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "dist/headless.global.js",
     "README.md",
     "LICENSE"
   ],
