@@ -383,6 +383,7 @@ const RegionProperties = defineComponent({
             )
           : field(l.relation, (id) => h(TextInput, { id, value: r.relation ?? '', onCommit: (v: string) => v && controller.updateRegion(r.id, { relation: v }) })),
         h(ExpressionField, { label: l.filter, value: r.filter, bandId: r.detail.id, placeholder: l.allRows, onCommit: (filter?: string) => controller.updateRegion(r.id, { filter }) }),
+        h(ExpressionField, { label: l.visibleIf, value: r.visible, bandId: r.detail.id, placeholder: l.always, onCommit: (visible?: string) => controller.updateRegion(r.id, { visible }) }),
         h('h4', { class: 'ar-panel-title' }, l.sort),
         ...rules.map((rule, i) =>
           h('div', { key: i, class: 'ar-field-row' }, [
