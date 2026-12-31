@@ -1,5 +1,12 @@
 # @ariana-reports/vue
 
+## 0.3.2
+
+### Patch Changes
+
+- 477eab0: Add visible field to data region properties panel in designer UI
+- @ariana-reports/core@0.3.2
+
 ## 0.3.0
 
 ### Minor Changes
