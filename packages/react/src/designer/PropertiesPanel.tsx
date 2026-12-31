@@ -368,6 +368,7 @@ function RegionProperties({ region }: { region: DataRegion }) {
         <Field label={labels.relation}>{(id) => <TextInput id={id} value={region.relation ?? ''} onCommit={(relation) => relation && controller.updateRegion(region.id, { relation })} />}</Field>
       )}
       <ExpressionField label={labels.filter} value={region.filter} bandId={region.detail.id} placeholder={labels.allRows} onCommit={(filter) => controller.updateRegion(region.id, { filter })} />
+      <ExpressionField label={labels.visibleIf} value={region.visible} bandId={region.detail.id} placeholder={labels.always} onCommit={(visible) => controller.updateRegion(region.id, { visible })} />
       <SortEditor region={region} />
       <CheckInput label={labels.showHeader} checked={!!region.header} onChange={(on) => controller.setRegionBand(region.id, 'header', on)} />
       <CheckInput label={labels.showFooter} checked={!!region.footer} onChange={(on) => controller.setRegionBand(region.id, 'footer', on)} />
