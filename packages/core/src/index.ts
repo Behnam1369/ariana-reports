@@ -1,5 +1,5 @@
 /** Library version, kept in sync with package.json. */
-export const VERSION = '0.3.1';
+export const VERSION = '0.3.2';
 
 export * from './model';
 export * from './format';
