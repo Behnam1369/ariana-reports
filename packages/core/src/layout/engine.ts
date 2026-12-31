@@ -233,6 +233,11 @@ class ReportGenerator {
     scopeBase.groups = [];
 
     let rows = this.regionRows(region, parentRow);
+    // Check region visibility
+    if (region.visible !== undefined) {
+      const isVisible = Boolean(this.evaluate(region.visible, scopeBase, false, ctx));
+      if (!isVisible) return; // Skip the entire region
+    }
     if (region.filter) {
       const filter = region.filter;
       rows = rows.filter((row) => Boolean(this.evaluate(filter, { ...scopeBase, row }, false, ctx)));

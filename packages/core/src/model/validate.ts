@@ -510,6 +510,7 @@ class Validator {
         'detail',
         'footer',
         'children',
+        'visible',
       ],
       path,
     );

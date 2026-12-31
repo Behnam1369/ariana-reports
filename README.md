@@ -436,6 +436,10 @@ The demos use the package sources directly, so they run without a build. Both of
 
 See [RELEASING.md](RELEASING.md).
 
+## Used by
+
+Built and used by the [purpleq](https://purpleq.app) team. purpleq's report designer runs on ariana-report.
+
 ## License
 
 MIT

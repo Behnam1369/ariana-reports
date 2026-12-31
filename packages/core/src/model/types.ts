@@ -354,6 +354,8 @@ export interface DataRegion {
   /** Expression evaluated per row; rows where it is falsy are skipped. */
   filter?: string;
   sort?: SortRule[];
+  /** JavaScript expression; the entire region is skipped when it evaluates falsy. */
+  visible?: string;
   header?: Band;
   /** Repeat the header band at the top of each new page. */
   repeatHeaderOnEachPage?: boolean;
